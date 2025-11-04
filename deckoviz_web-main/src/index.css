@@ -1,0 +1,318 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Comfortaa:wght@300..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: #1f2937; /* gray-800 */
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  h1 {
+    font-size: 2.25rem; /* text-4xl */
+  }
+
+  h2 {
+    font-size: 1.875rem; /* text-3xl */
+  }
+
+  h3 {
+    font-size: 1.5rem; /* text-2xl */
+  }
+
+  p {
+    line-height: 1.625;
+  }
+
+  @media (min-width: 768px) {
+    h1 {
+      font-size: 3rem; /* md:text-5xl */
+    }
+    
+    h2 {
+      font-size: 2.25rem; /* md:text-4xl */
+    }
+    
+    h3 {
+      font-size: 1.875rem; /* md:text-3xl */
+    }
+  }
+
+  @media (min-width: 1024px) {
+    h1 {
+      font-size: 3.75rem; /* lg:text-6xl */
+    }
+  }
+}
+
+@layer components {
+  .container-custom {
+    max-width: 1280px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+  
+  .section-padding {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+  }
+  
+  .section-title {
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  
+  .section-description {
+    text-align: center;
+    color: #6b7280; /* gray-500 */
+    max-width: 48rem;
+    margin-left: auto;
+    margin-right: auto;
+    margin-bottom: 3rem;
+    font-size: 1.125rem;
+  }
+
+  @media (min-width: 768px) {
+    .section-padding {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+    
+    .section-title {
+      margin-bottom: 2.5rem;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .section-padding {
+      padding-top: 6rem;
+      padding-bottom: 6rem;
+    }
+    
+    .container-custom {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+
+  @media (min-width: 640px) {
+    .container-custom {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
+  }
+}
+
+.five-color-gradient {
+  background: linear-gradient(135deg, #76a4ee 13%, #7389ed 25%, #a76edc 55%, #b67eeb 75%, #587dd3 100%);
+  background-size: 200% 200%;
+  transition: all 0.3s ease-in-out;
+}
+
+.five-color-gradient:hover {
+  background: linear-gradient(135deg, #76a4ee 13%, #7389ed 25%, #a76edc 55%, #b67eeb 75%, #587dd3 100%);
+  background-size: 200% 200%;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 110, 245, 0.15);
+  animation: gradient-flow-right 5s linear infinite;
+}
+
+@keyframes gradient-flow-right {
+  0% {
+    background-position: 0% 50%;
+  }
+  100% {
+    background-position: 100% 50%;
+  }
+}
+
+
+.learn-more-hover {
+  transition: all 0.3s ease-in-out;
+}
+
+.learn-more-hover:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(76, 110, 245, 0.15);
+}
+
+@keyframes floatLeft {
+  0%, 100% { transform: translateX(0) translateY(0) scale(1); }
+  33% { transform: translateX(-60px) translateY(-40px) scale(1.15); }
+  66% { transform: translateX(40px) translateY(50px) scale(0.85); }
+}
+
+@keyframes floatRight {
+  0%, 100% { transform: translateX(0) translateY(0) scale(1); }
+  50% { transform: translateX(50px) translateY(-60px) scale(1.2); }
+}
+
+@keyframes floatCenter {
+  0%, 100% { transform: translateX(0) translateY(0) scale(1); }
+  25% { transform: translateX(-45px) translateY(35px) scale(1.1); }
+  75% { transform: translateX(55px) translateY(-30px) scale(0.9); }
+}
+
+@keyframes floatBottom {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-80px) scale(1.25); }
+}
+
+.glow-button {
+  background-color: #2d0033;
+  border: none;
+  border-radius: 9999px;
+  position: relative;
+  overflow: hidden;
+  box-shadow:
+    0 0 10px #e100ff,
+    0 0 20px #a900ff,
+    0 0 40px #a900ff;
+  transition: transform 0.3s ease;
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+.glow-button:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 0 15px #ff4fff,
+    0 0 30px #d000ff,
+    0 0 60px #a900ff;
+}
+
+@keyframes pulse-glow {
+  0% {
+    box-shadow:
+      0 0 10px #e100ff,
+      0 0 20px #a900ff,
+      0 0 40px #a900ff;
+  }
+  50% {
+    box-shadow:
+      0 0 20px #ff4fff,
+      0 0 35px #d000ff,
+      0 0 70px #a900ff;
+  }
+  100% {
+    box-shadow:
+      0 0 10px #e100ff,
+      0 0 20px #a900ff,
+      0 0 40px #a900ff;
+  }
+}
+
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+/* For Modal Animation */
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* For Hero Background Animation */
+@keyframes floatLeft {
+  0%, 100% { transform: translateX(-10%) translateY(-10%) rotate(-5deg); }
+  50% { transform: translateX(10%) translateY(10%) rotate(5deg); }
+}
+
+@keyframes floatCenter {
+  0%, 100% { transform: translateY(-5%) scale(1); }
+  50% { transform: translateY(5%) scale(1.05); }
+}
+
+@keyframes floatBottom {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10%) rotate(3deg); }
+}
+
+@keyframes floatRight {
+  0%, 100% { transform: translateX(10%) translateY(10%) rotate(5deg); }
+  50% { transform: translateX(-10%) translateY(-10%) rotate(-5deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
+/* For Modal Animation */
+@keyframes fade-in-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-scale {
+  animation: fade-in-scale 0.3s forwards cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* For Hero Background Animation */
+@keyframes floatLeft {
+  0%, 100% { transform: translateX(-10%) translateY(-10%) rotate(-5deg); }
+  50% { transform: translateX(10%) translateY(10%) rotate(5deg); }
+}
+
+@keyframes floatCenter {
+  0%, 100% { transform: translateY(-5%) scale(1); }
+  50% { transform: translateY(5%) scale(1.05); }
+}
+
+@keyframes floatBottom {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-10%) rotate(3deg); }
+}
+
+@keyframes floatRight {
+  0%, 100% { transform: translateX(10%) translateY(10%) rotate(5deg); }
+  50% { transform: translateX(-10%) translateY(-10%) rotate(-5deg); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.8; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.05); }
+}
